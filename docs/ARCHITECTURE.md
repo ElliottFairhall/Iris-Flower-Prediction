@@ -1,6 +1,6 @@
 # Iris species classifier - Architecture and design rationale
 
-*Last updated: 2026-11-07 · commit 8a9bd36d4*
+*Last updated: 2026-12-02 · commit c2f7a6232*
 
 ## 1. Purpose and scope
 
@@ -23,25 +23,9 @@ history records the assistant as a co-author on the commits that redesigned the 
 
 ## 3. Architecture at a glance
 
-```mermaid
-graph LR
-    visitor["Visitor - web browser"]
-    app["app.py - Streamlit script"]
-    ui["src/ui.py - Streamlit widgets and Plotly charts"]
-    model["src/model.py - scikit-learn RandomForestClassifier"]
-    cache["Streamlit cache - cache_resource and cache_data"]
-    data["Iris dataset - bundled with scikit-learn"]
-    theme[".streamlit/config.toml and styles/main.css - Streamlit theme and CSS"]
+![Architecture at a glance diagram](diagrams/architecture-at-a-glance.png)
 
-    visitor -->|moves sliders| ui
-    ui -->|returns measurements to| app
-    app -->|requests prediction from| model
-    model -->|stores trained model in| cache
-    model -->|loads flowers from| data
-    app -->|passes results to| ui
-    ui -->|renders page for| visitor
-    theme -->|styles| ui
-```
+Diagram source: [architecture-at-a-glance.drawio](diagrams/architecture-at-a-glance.drawio)
 
 - The only persistent state is the Streamlit cache; there is no network call.
 - The dataset ships with scikit-learn, so nothing is fetched at run time.
