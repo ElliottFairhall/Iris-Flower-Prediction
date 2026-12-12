@@ -212,6 +212,7 @@ the owner has since agreed it is correct, so it is now the stated rationale rath
 - Training on all 150 rows (with cross-validation only for the quoted figure) was a deliberate simplification for a
   demo.
 - `src/model.py` imports Streamlit for caching on purpose, to keep the cache close to the code that it protects.
-- Port numbers 8501 to 8505 across the sibling projects were chosen so that they can run side by side locally.
+- No app sets a server port: Streamlit Community Cloud health-checks the default, 8501, and a custom port stops the app
+  from starting there. To run two apps side by side locally, pass `--server.port`.
 - Disabling XSRF protection and CORS in the Streamlit config was intended for hosting convenience, not for a specific
   need.
