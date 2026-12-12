@@ -42,4 +42,4 @@ releases carry known security advisories.
 The model is trained once and cached, with a fixed random seed so the same measurements always give the same answer.
 `verify.py` is a quick command-line check of the model.
 
-Part of [Data Flakes](https://www.data-flakes.dev/).
+Part of [Data Flakes](https://www.data-flakes.dev/). See the other [projects](https://www.data-flakes.dev/projects/).
