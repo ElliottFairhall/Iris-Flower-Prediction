@@ -3,7 +3,7 @@
 > Architecture and design rationale: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
-[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://elliottfairhall-iris-flower-prediction-main-e0ikd7.streamlit.app/)
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://irisdataflakes.streamlit.app/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 Move four sliders to describe an iris and a random forest names the most likely species. Built with Streamlit,
