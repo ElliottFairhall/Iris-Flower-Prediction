@@ -191,8 +191,7 @@ A failure would show as a pytest assertion or an `AppTest` exception message.
 - Displayed confidence comes from a forest fitted to all the data, so it is optimistic for unseen flowers.
 - `predict_proba` is called on `.values`, so column names are ignored and the column order in `render_sidebar()` must
   match the dataset order. Nothing asserts this beyond the behaviour tests.
-- `.streamlit/config.toml` sets `enableXsrfProtection = false` and `enableCORS = false`. The page has no forms or
-  state-changing actions, but the reason is not recorded (`TODO: verify`).
+- `.streamlit/config.toml` leaves XSRF protection and CORS at Streamlit's defaults, so both are on.
 - The hosted deployment's settings are not in the repository (`TODO: verify`).
 - `src/utils.py` has no module docstring and `verify.py` uses `print`, unlike the rest of the code.
 
@@ -214,5 +213,3 @@ the owner has since agreed it is correct, so it is now the stated rationale rath
 - `src/model.py` imports Streamlit for caching on purpose, to keep the cache close to the code that it protects.
 - No app sets a server port: Streamlit Community Cloud health-checks the default, 8501, and a custom port stops the app
   from starting there. To run two apps side by side locally, pass `--server.port`.
-- Disabling XSRF protection and CORS in the Streamlit config was intended for hosting convenience, not for a specific
-  need.
